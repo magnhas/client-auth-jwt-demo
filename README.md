@@ -7,7 +7,7 @@ Requires Docker, Terraform and Node 18+.
 ```sh
 docker compose up -d --wait
 terraform -chdir=terraform init
-terraform -chdir=terraform apply
+terraform -chdir=terraform apply -auto-approve
 node demo.mjs
 ```
 
@@ -17,14 +17,14 @@ Terraform creates a key pair and the `jwt-demo` client in the `master` realm, wi
 
 `token.sh` does the same login with only bash, `openssl` and `curl`, and prints the token response.
 
-Keycloak keeps its data in memory only. After a restart, run `terraform -chdir=terraform apply` again to recreate the client from the Terraform state, with the same key.
+Keycloak keeps its data in memory only. After a restart, run `terraform -chdir=terraform apply -auto-approve` again to recreate the client from the Terraform state, with the same key.
 
 Admin console: <http://localhost:8080> (`admin` / `admin`).
 
 Clean up:
 
 ```sh
-terraform -chdir=terraform destroy
+terraform -chdir=terraform destroy -auto-approve
 docker compose down
 ```
 
